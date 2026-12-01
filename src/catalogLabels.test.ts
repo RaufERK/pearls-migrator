@@ -1,7 +1,20 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 
-import { extractPartTitle } from './catalogLabels.js';
+import { extractPartTitle, formatCatalogTitle } from './catalogLabels.js';
+
+describe('formatCatalogTitle', () => {
+  it('wraps a plain title in guillemets', () => {
+    assert.equal(formatCatalogTitle('Жизнь после смерти'), '«Жизнь после смерти»');
+  });
+
+  it('leaves a title that already contains guillemets', () => {
+    assert.equal(
+      formatCatalogTitle('Лекция № 6 из цикла лекций «Живой огонь любви»'),
+      'Лекция № 6 из цикла лекций «Живой огонь любви»',
+    );
+  });
+});
 
 describe('extractPartTitle', () => {
   it('returns the standalone part line from the header', () => {

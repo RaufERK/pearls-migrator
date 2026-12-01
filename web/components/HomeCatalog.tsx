@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 
+import { formatCatalogTitle } from '../../src/catalogLabels';
 import { SiteYearSelect } from './SiteYearSelect';
 import type { CatalogFilterLink, CatalogYearGroup, CatalogYearOption, PearlCatalogItem } from '../lib/pearls';
 
@@ -223,7 +224,7 @@ function MobilePearlCard({ item }: { item: PearlCatalogItem }) {
         {documents.map((document, index) => (
           <div className="pointer-events-none relative z-10 px-4 py-3" key={`${item.path}-mobile-${index}`}>
             <a className="pointer-events-auto relative z-10 mb-1 block text-center text-base leading-snug text-pink-100 transition-colors hover:text-pink-50" href={item.path}>
-              {document.title ? `«${document.title}»` : document.rawHeader}
+              {document.title ? formatCatalogTitle(document.title) : document.rawHeader}
             </a>
             <span className="block w-fit text-xs uppercase text-violet-400">
               {document.documentTypeLabel}
@@ -285,7 +286,7 @@ function MaterialTitle({ document, itemPath }: { document: PearlCatalogItem['doc
   return (
     <div className="grid gap-0.5">
       <a className="text-[19px] leading-snug text-pink-100 transition-colors hover:text-pink-50" href={itemPath}>
-        {document.title ? `«${document.title}»` : document.rawHeader}
+        {document.title ? formatCatalogTitle(document.title) : document.rawHeader}
       </a>
       {document.partTitle ? <span className="text-sm text-violet-300">{document.partTitle}</span> : null}
     </div>

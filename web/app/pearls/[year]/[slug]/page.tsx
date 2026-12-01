@@ -4,7 +4,7 @@ import { permanentRedirect } from 'next/navigation';
 import { SiteHeader } from '../../../../components/SiteHeader';
 import { StarryBackground } from '../../../../components/StarryBackground';
 import { getPearl, type PearlDetail, type PearlInnerDocument } from '../../../../lib/pearls';
-import { getDocumentTypeLabel } from '../../../../../src/catalogLabels';
+import { formatCatalogTitle, getDocumentTypeLabel } from '../../../../../src/catalogLabels';
 
 export const dynamic = 'force-dynamic';
 export const runtime = 'nodejs';
@@ -178,7 +178,7 @@ function InnerDocument({ document, pageTitle }: { document: PearlInnerDocument; 
         </div>
         {document.documentTitle ? (
           <h2 className="wrap-break-word bg-linear-to-r from-cyan-200 via-violet-200 to-pink-200 bg-clip-text text-2xl font-bold leading-tight text-transparent sm:text-3xl">
-            «{document.documentTitle}»
+            {formatCatalogTitle(document.documentTitle)}
           </h2>
         ) : null}
         {displayHeader.length > 0 ? (

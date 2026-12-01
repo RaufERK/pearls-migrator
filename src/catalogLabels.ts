@@ -42,6 +42,20 @@ export function getDocumentTypeLabel(documentType: string): string {
   return DOCUMENT_TYPE_LABELS[documentType] ?? documentType;
 }
 
+/**
+ * The catalog shows a plain title inside «».
+ * A title that already names a work in guillemets is left as-is:
+ * Лекция № 6 из цикла лекций «Живой огонь любви»
+ * stays without a second outer pair.
+ */
+export function formatCatalogTitle(title: string): string {
+  if (/[«»]/u.test(title)) {
+    return title;
+  }
+
+  return `«${title}»`;
+}
+
 export function normalizeAuthorDisplayName(value: string | null): string | null {
   if (!value) {
     return null;
