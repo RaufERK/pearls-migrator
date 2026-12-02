@@ -62,7 +62,9 @@
   },
   "overrides": {
     "brace-expansion": "5.0.9",
+    "cross-spawn": "7.1.2",
     "deepmerge-ts": "8.0.1",
+    "effect": "3.22.5",
     "fast-uri": "3.1.9",
     "find-my-way": "9.7.0",
     "minimatch": "10.2.6",
